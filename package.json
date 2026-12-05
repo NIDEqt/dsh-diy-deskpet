@@ -1,0 +1,42 @@
+{
+  "name": "dsh-diy-deskpet",
+  "version": "0.1.0",
+  "description": "A Windows desktop pet bundle for DeepSeek Harness. Launch a customizable pet with images, persona, interaction lines and click sounds.",
+  "private": false,
+  "type": "module",
+  "os": [
+    "win32"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.png",
+    "screenshot.png",
+    "market-index.json",
+    "bin/**",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "desktop-pet",
+    "windows",
+    "deskpet"
+  ],
+  "license": "MIT",
+  "author": "DIY Deskpet",
+  "homepage": "https://www.npmjs.com/package/dsh-diy-deskpet"
+}

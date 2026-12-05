@@ -1,0 +1,12 @@
+# Template for awesome-dsh-plugin submission.
+# Copy to data/plugins/<owner>__dsh-diy-deskpet.yml in a fork of
+# https://github.com/awesome-dsh-plugin/awesome-dsh-plugin
+# Replace <owner> with your GitHub username.
+
+url: https://github.com/<owner>/dsh-diy-deskpet
+name: <owner>/dsh-diy-deskpet
+category: fun
+description:
+  en: Launches a customizable Windows desktop pet from DeepSeek Harness, with custom images, persona, interaction lines and click sounds.
+  zh: 在 DeepSeek Harness 中启动可自定义形象、人设、互动台词和点击音效的 Windows 桌面宠物。
+icon: https://raw.githubusercontent.com/<owner>/dsh-diy-deskpet/main/icon.png

@@ -1,0 +1,5 @@
+- insert:
+    - id: diy-deskpet
+      name: dsh-diy-deskpet
+      config:
+        autoStart: true

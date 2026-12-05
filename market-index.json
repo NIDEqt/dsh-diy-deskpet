@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "title": {
+    "en": "DIY Deskpet",
+    "zh": "DIY 桌宠"
+  },
+  "description": {
+    "en": "A Windows desktop pet bundle for DSH, with custom images, persona, interaction lines and click sounds.",
+    "zh": "为 DSH 提供的 Windows 桌面宠物，支持自定义形象、人设、互动台词和点击音效。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-diy-deskpet",
+      "title": {
+        "en": "DIY Deskpet",
+        "zh": "DIY 桌宠"
+      },
+      "description": {
+        "en": "Launch a customizable Windows desktop pet from DSH. Enable the bundle to start it; disable it to stop.",
+        "zh": "在 DSH 中启动可自定义的 Windows 桌面宠物；启用插件即启动，禁用即关闭。"
+      },
+      "icon": "icon.png",
+      "author": "DIY Deskpet",
+      "homepage": "https://www.npmjs.com/package/dsh-diy-deskpet",
+      "metadata": {
+        "keywords": [
+          "desktop pet",
+          "deskpet",
+          "windows",
+          "桌宠",
+          "desktop"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477121,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^44.7.0"
+          }
+        }
+      ]
+    }
+  ]
+}

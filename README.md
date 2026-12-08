@@ -20,19 +20,25 @@ A Windows desktop pet bundle for [DeepSeek Harness](https://github.com/deepseek-
 
 ## Install
 
-1. Open **Plugins → Discover** in DSH.
-2. Choose **Add index source** and enter the index URL:
+1. Open **Plugins** in DSH and open the plugin market (dshmarket).
+2. Search for **DIY Deskpet** (or **DIY 桌宠**).
+3. Install it, then enable **DIY Deskpet** in **Plugins → Installed**.
 
-   ```
-   https://cdn.jsdelivr.net/npm/dsh-diy-deskpet@0.1.0/market-index.json
-   ```
+The listing is maintained in the `awesome-dsh-plugin` catalog, so no manual index source is needed.
 
-3. Install **DIY Deskpet** from the index.
-4. Enable the bundle in **Plugins → Installed**.
+### If installation times out
 
-> The current DSH build has no official plugin index, so the index source has to be added manually.
-> If the jsDelivr URL redirects, use the unpkg mirror:
-> `https://unpkg.com/dsh-diy-deskpet@0.1.0/market-index.json`
+The plugin market checks GitHub before installing and gives up after 5 seconds by default.
+On a slow network, add this to your profile's `cordis.patch.yml` and restart DSH:
+
+```yaml
+- id: plugin-manager
+  name: "@deepseek-ai/dsh-plugin-manager"
+  config:
+    githubConnectionTimeoutMs: 60000
+```
+
+Alternatively, configure a proxy for Git and retry.
 
 ## How it works
 
@@ -49,16 +55,16 @@ so installing a new version of the bundle does not overwrite them.
 Disable the bundle in the Plugin Manager to close the pet. If the pet is closed
 manually, re-enable the bundle to start it again.
 
-## Privacy
+## Known issues
 
-- The plugin itself does not collect analytics and does not send data to the author.
-- Chat messages are sent to `https://api.deepseek.com` only when you enable chat
-  and configure your own API key.
-- Your API key, persona, presets and images stay in `%LOCALAPPDATA%\DIY Deskpet`.
-- Windows-only native executable; its source is the same DIY Deskpet application
-  used outside DSH.
+- Windows-only; macOS and Linux are not supported.
+- The native executable is currently unsigned, so SmartScreen may warn on first run.
+- The market's GitHub connectivity check can time out on slow networks; see the
+  timeout workaround above.
+- Some QQ Pinyin versions may not show the chat input candidate window; Microsoft
+  Pinyin and Sogou Pinyin are recommended.
 
-## Uninstall / cleanup
+## Data and uninstall
 
 Disabling or uninstalling the bundle stops the pet. To remove all local data,
 delete:
@@ -66,6 +72,29 @@ delete:
 ```
 %LOCALAPPDATA%\DIY Deskpet
 ```
+
+This folder contains `pet-config.json` (including your API key, if configured)
+and any custom presets or images.
+
+## Source and build
+
+The native WinForms source is in
+[`native-src/`](https://github.com/NIDEqt/dsh-diy-deskpet/tree/main/native-src).
+Build it with:
+
+```powershell
+cd native-src
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+The bundle itself is plain ESM; `index.js` starts and stops the native executable.
+
+## Privacy
+
+- The plugin itself does not collect analytics and does not send data to the author.
+- Chat messages are sent to `https://api.deepseek.com` only when you enable chat
+  and configure your own API key.
+- Your API key, persona, presets and images stay in `%LOCALAPPDATA%\DIY Deskpet`.
 
 ## License
 

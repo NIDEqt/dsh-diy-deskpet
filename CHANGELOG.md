@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.1] - 2026-12-09
+
+### Changed
+
+- Added repository metadata so npm links back to the GitHub source.
+- Updated README installation and troubleshooting notes.
+- Updated the bundled market index to 0.1.1.
+
+### Notes
+
+- No functional changes; this release only fixes package metadata and documentation.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added
